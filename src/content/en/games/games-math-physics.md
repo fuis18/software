@@ -1,5 +1,4 @@
 ---
-eyebrow: Games
 title: Games Math & Physics
 subtitle: Vectors, matrices, transformations, and physics
 group: Fundamentals

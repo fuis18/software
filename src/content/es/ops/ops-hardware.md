@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Hardware
 subtitle: El cómputo real detrás de todo
 group: Red Física, Hardware y Data Center

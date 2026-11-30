@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Datacenter
 subtitle: Operaciones y facilidades del cuarto de servidores
 group: Red Física, Hardware y Data Center

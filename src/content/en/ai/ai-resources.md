@@ -1,5 +1,4 @@
 ---
-eyebrow: AI
 title: AI Resources
 subtitle: Tools and courses
 group: Resources

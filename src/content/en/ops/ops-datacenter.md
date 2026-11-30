@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Datacenter
 subtitle: Server room operations and facilities
 group: Physical Network, Hardware, and Data Center

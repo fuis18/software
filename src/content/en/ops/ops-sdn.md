@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops SDN
 subtitle: Software-defined networks and overlay layers
 group: NetOps

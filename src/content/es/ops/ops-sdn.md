@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops SDN
 subtitle: Redes definidas por software y capas overlay
 group: NetOps

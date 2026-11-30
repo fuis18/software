@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Kubernetes
 subtitle: Container orchestration at scale
 group: Compute and Cloud

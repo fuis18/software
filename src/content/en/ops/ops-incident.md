@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Incident
 subtitle: Incident and alert management
 group: SRE, Observability & Reliability

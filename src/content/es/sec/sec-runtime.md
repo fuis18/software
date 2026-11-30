@@ -1,5 +1,4 @@
 ---
-eyebrow: Sec
 title: Sec Runtime
 subtitle: Seguridad en tiempo de ejecución y políticas en Kubernetes
 group: DevSecOps

@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Privacy
 subtitle: Own privacy stack and self-hosting
 ---

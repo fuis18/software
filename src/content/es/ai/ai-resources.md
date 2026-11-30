@@ -1,5 +1,4 @@
 ---
-eyebrow: IA
 title: Recursos de IA
 subtitle: Herramientas y cursos
 group: Recursos

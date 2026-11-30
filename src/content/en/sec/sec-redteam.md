@@ -1,5 +1,4 @@
 ---
-eyebrow: Sec
 title: Sec Red Team
 subtitle: Offensive security learning path
 group: Red Team

@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Traffic
 subtitle: How traffic is routed and accelerated toward services
 group: NetOps

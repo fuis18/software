@@ -1,5 +1,4 @@
 ---
-eyebrow: AI
 title: AI Execution
 subtitle: Running models locally and using APIs & providers
 group: Execute & Use
@@ -43,7 +42,7 @@ Whatever engine or provider you pick, the same handful of configuration concepts
 | Concept | What it is | Where it shows up |
 |---|---|---|
 | Rate limit | The provider's cap on requests or tokens per minute — sometimes per API key, tier, or model. | Any agent loop or batch job needs backoff with jitter and retries; without them, one burst can burn your hourly quota and long generations queue behind short ones. |
-| Trust proxy | A server setting that says "trust the forwarding headers set by my reverse proxy." | Required whenever a model server runs behind Caddy or nginx ([ops-traffic](../../ops-traffic/)) — without it, logging and rate limiting see the proxy's address instead of the client's. |
+| Trust proxy | A server setting that says "trust the forwarding headers set by my reverse proxy." | Required whenever a model server runs behind Caddy or nginx ([ops-traffic](../../ops/ops-traffic/)) — without it, logging and rate limiting see the proxy's address instead of the client's. |
 | Gateway / router | A single endpoint in front of many models that picks which one answers and fails over when it degrades. | OpenRouter-style routing avoids rewriting your client per provider, leaves you one set of credentials and metrics, and softens outages or price changes as they happen. |
 | Quantization | Storing weights at lower precision than they were trained at (FP16, INT8, INT4). | The main lever for fitting a model in less VRAM, at some cost in quality — and usually the first thing to try before buying hardware ([ai-creation](../ai-creation/)). |
 | Hardware fit | Whether your GPU or CPU can actually host the model at usable speed, not just whether the file downloads. | Decide before downloading: [canirun.ai](https://www.canirun.ai/) estimates the fit, [ops-hardware](../../ops/ops-hardware/) covers the machines themselves. |

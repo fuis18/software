@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Backup
 subtitle: Backup y disaster recovery
 group: SRE, Observabilidad y Fiabilidad

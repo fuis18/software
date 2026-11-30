@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Self-Hosted
 subtitle: Services you run yourself at home or on your own infrastructure
 group: Self-Hosted Services

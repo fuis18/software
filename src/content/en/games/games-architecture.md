@@ -1,5 +1,4 @@
 ---
-eyebrow: Games
 title: Games Architecture
 subtitle: Universal concepts of game design
 group: Fundamentals
@@ -44,7 +43,7 @@ The classic patterns (Game Programming Patterns) that appear over and over:
 | **Game State**  | Menu, playing, paused, game over as global states                     |
 | **Dirty Flag**  | Recalculate expensive transforms only when they changed               |
 
-- These are the patterns from [dev-architectures](../../dev/dev-architectures/) applied to the real-time domain: the difference is the per-frame budget constraint (16 ms), which makes pooling, flyweight, and dirty flag critical.
+- These are the patterns from [back-architectures](../../dev/back-architectures/) applied to the real-time domain: the difference is the per-frame budget constraint (16 ms), which makes pooling, flyweight, and dirty flag critical.
 
 ## State Machines
 

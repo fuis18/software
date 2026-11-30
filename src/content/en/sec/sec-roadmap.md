@@ -1,5 +1,4 @@
 ---
-eyebrow: Sec
 title: Sec Roadmap
 subtitle: The learning order for security and OWASP
 group: Security Concepts

@@ -1,5 +1,4 @@
 ---
-eyebrow: Sec
 title: Sec Network
 subtitle: Fundamentos de networking y su automatización
 group: Red

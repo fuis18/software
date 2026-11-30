@@ -1,5 +1,4 @@
 ---
-eyebrow: Games
 title: Games Assets
 subtitle: Pipelines de texturas, modelos 3D, audio y tilemaps
 group: Contenido

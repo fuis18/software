@@ -1,5 +1,4 @@
 ---
-eyebrow: Games
 title: Games Stack
 subtitle: Motores y frameworks
 group: Motores

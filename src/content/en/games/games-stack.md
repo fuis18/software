@@ -1,5 +1,4 @@
 ---
-eyebrow: Games
 title: Games Stack
 subtitle: Engines and frameworks
 group: Engines

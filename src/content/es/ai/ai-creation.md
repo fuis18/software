@@ -1,5 +1,4 @@
 ---
-eyebrow: IA
 title: Creación de IA
 subtitle: Construir, fine-tuning, cuantización, train-to-prod, navegador e investigación
 group: Crear

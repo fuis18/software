@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops DB Admin
 subtitle: Database administration and scaling
 group: Data & Databases

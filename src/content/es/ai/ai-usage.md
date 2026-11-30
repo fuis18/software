@@ -1,5 +1,4 @@
 ---
-eyebrow: IA
 title: Uso de IA
 subtitle: Interfaces, agentes, n8n, datos y multimedia
 group: Ejecutar y Usar

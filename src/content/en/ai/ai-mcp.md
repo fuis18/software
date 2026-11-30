@@ -1,5 +1,4 @@
 ---
-eyebrow: AI
 title: AI MCP & Skills
 subtitle: MCP servers and agent skills
 group: Execute & Use

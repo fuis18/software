@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops IaC
 subtitle: Infraestructura y configuración como código
 group: CI/CD y Release Ops

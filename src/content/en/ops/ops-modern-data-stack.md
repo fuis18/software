@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Modern Data Stack
 subtitle: Data platform tools and architecture
 group: Data & Databases
@@ -71,7 +70,7 @@ Supporting capabilities that ensure reliability, governance, and automation acro
 
 ## From the Classic Architecture to the MDS
 
-The layers of a classic platform don't disappear: they reorganize as pipeline stages. It's the data reflection of the pattern evolution in [dev-architectures](../../dev/dev-architectures/).
+The layers of a classic platform don't disappear: they reorganize as pipeline stages. It's the data reflection of the pattern evolution in [back-architectures](../../dev/back-architectures/).
 
 | Classic layer    | What it was before                  | Modern equivalent (MDS)       | Technologies                                              |
 | ---------------- | ----------------------------------- | ----------------------------- | --------------------------------------------------------- |

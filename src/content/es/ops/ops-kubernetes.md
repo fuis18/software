@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Kubernetes
 subtitle: Orquestación de contenedores a escala
 group: Cómputo y Nube

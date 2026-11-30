@@ -1,5 +1,4 @@
 ---
-eyebrow: Sec
 title: Sec Supply Chain
 subtitle: Software supply chain security
 group: DevSecOps

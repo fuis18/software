@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Traffic
 subtitle: Cómo se enruta y acelera el tráfico hacia los servicios
 group: NetOps

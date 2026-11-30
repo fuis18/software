@@ -1,5 +1,4 @@
 ---
-eyebrow: IA
 title: Modelos de IA
 subtitle: Lenguaje, voz/audio, imagen/vídeo y evaluación
 group: Modelos

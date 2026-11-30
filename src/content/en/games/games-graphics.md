@@ -1,5 +1,4 @@
 ---
-eyebrow: Games
 title: Games Graphics
 subtitle: Shaders, render pipelines, and lighting
 group: Graphics
@@ -22,7 +21,7 @@ The chain of stages the GPU executes every frame:
 
 - **Draw call** — the instruction "draw this mesh with this material"; each one has a CPU cost, which is why batching groups geometry.
 - **APIs** — OpenGL/Vulkan, DirectX, Metal, and **WebGPU** as the modern cross-platform standard (wgpu and Bevy's target). Vulkan/WebGPU expose the pipeline explicitly: more control, more verbosity.
-- The full flow is the same as the custom rendering of desktop apps ([desk-stack](../../dev/desk-stack/) via wgpu): a game is that, plus more content and faster.
+- The full flow is the same as the custom rendering of desktop apps ([apps-stack](../../dev/apps-stack/) via wgpu): a game is that, plus more content and faster.
 
 ## Shaders
 

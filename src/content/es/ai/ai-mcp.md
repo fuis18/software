@@ -1,5 +1,4 @@
 ---
-eyebrow: IA
 title: AI MCP & Skills
 subtitle: Servidores MCP y skills de agentes
 group: Ejecutar y Usar

@@ -1,5 +1,4 @@
 ---
-eyebrow: Sec
 title: Sec IAM
 subtitle: Identity and access management
 group: DevSecOps

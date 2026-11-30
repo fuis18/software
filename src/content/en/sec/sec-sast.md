@@ -1,5 +1,4 @@
 ---
-eyebrow: Sec
 title: Sec SAST
 subtitle: Static code analysis and quality
 group: DevSecOps

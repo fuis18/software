@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops DataOps
 subtitle: Pipelines and data flows
 group: Data & Databases

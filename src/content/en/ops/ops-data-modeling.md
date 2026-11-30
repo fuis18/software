@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Data Modeling
 subtitle: Logical design for analytics — star schemas and analytical engines
 group: Data & Databases

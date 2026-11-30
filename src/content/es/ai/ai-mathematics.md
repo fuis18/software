@@ -1,5 +1,4 @@
 ---
-eyebrow: IA
 title: Matemáticas para IA
 subtitle: Las matemáticas que se usan directamente en IA moderna
 group: Fundamentos

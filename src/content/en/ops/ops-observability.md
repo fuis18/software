@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Observability
 subtitle: Metrics, logs, and traces
 group: SRE, Observability & Reliability

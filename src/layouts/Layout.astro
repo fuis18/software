@@ -2,7 +2,7 @@
 import '@/styles/global.css';
 import Head from "./Head.astro";
 import Navbar from '@/components/Navbar.astro';
-import { getLangFromPath } from '@/i18n/routing';
+import { getBase, getLangFromPath } from '@/i18n/routing';
 
 const { frontmatter } = Astro.props;
 
@@ -12,6 +12,14 @@ const lang = Astro.currentLocale ?? getLangFromPath(currentPath);
 const title = frontmatter?.title || 'Knowledge';
 const eyebrow = frontmatter?.eyebrow || 'software';
 const subtitle = frontmatter?.subtitle;
+
+const base = getBase();
+const path = currentPath.startsWith(base)
+  ? currentPath.slice(base.length)
+  : currentPath.replace(/^\//, '');
+const segments = path.split('/').filter(Boolean);
+const backHref = segments.length > 2 ? `${base}${segments[0]}/${segments[1]}/` : null;
+const backLabel = lang === 'en' ? 'Back' : 'Volver atrás';
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -22,7 +30,11 @@ const subtitle = frontmatter?.subtitle;
   <div class="container">
     <Navbar />
     <section class="page-header">
-      {eyebrow && <h1>{eyebrow}</h1>}
+      {backHref ? (
+        <h1><a href={backHref}>{backLabel}</a></h1>
+      ) : (
+        eyebrow ? <h1>{eyebrow}</h1> : null
+      )}
       <p>{title} {subtitle && <span>{subtitle}</span>}</p>
     </section>
     <main>

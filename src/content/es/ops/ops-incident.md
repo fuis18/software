@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Incident
 subtitle: Gestión de incidentes y alertas
 group: SRE, Observabilidad y Fiabilidad

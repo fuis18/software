@@ -1,5 +1,4 @@
 ---
-eyebrow: AI
 title: AI Mathematics
 subtitle: The math used directly in modern AI
 group: Fundamentals

@@ -1,5 +1,4 @@
 ---
-eyebrow: Games
 title: Games Architecture
 subtitle: Conceptos universales del diseño de juegos
 group: Fundamentos
@@ -44,7 +43,7 @@ Los patrones clásicos (Game Programming Patterns) que aparecen una y otra vez:
 | **Game State**  | Menú, jugando, pausa, game over como estados globales                |
 | **Dirty Flag**  | Recalcular transformaciones costosas solo si cambiaron               |
 
-- Son los patrones de [dev-architectures](../../dev/dev-architectures/) aplicados al dominio del tiempo real: la diferencia es la restricción de presupuesto por frame (16 ms), que vuelve críticos pooling, flyweight y dirty flag.
+- Son los patrones de [back-architectures](../../dev/back-architectures/) aplicados al dominio del tiempo real: la diferencia es la restricción de presupuesto por frame (16 ms), que vuelve críticos pooling, flyweight y dirty flag.
 
 ## Máquinas de Estados
 

@@ -1,5 +1,4 @@
 ---
-eyebrow: IA
 title: Ejecución de IA
 subtitle: Ejecutar modelos localmente y usar APIs y proveedores
 group: Ejecutar y Usar
@@ -43,7 +42,7 @@ Sea cual sea el motor o proveedor que elijas, el mismo puñado de conceptos de c
 | Concepto | Qué es | Dónde aparece |
 |---|---|---|
 | Rate limit | El techo del proveedor sobre peticiones o tokens por minuto — a veces por clave API, nivel o modelo. | Cualquier bucle de agente o trabajo por lotes necesita backoff con jitter y reintentos; sin ellos, una ráfaga puede quemar tu cuota de la hora y las generaciones largas se encolan detrás de las cortas. |
-| Trust proxy | Ajuste del servidor que dice "confía en las cabeceras de reenvío que pone mi reverse proxy". | Obligatorio cuando un servidor de modelos corre detrás de Caddy o nginx ([ops-traffic](../../ops-traffic/)): sin ello, los logs y el rate limiting ven la dirección del proxy, no la del cliente. |
+| Trust proxy | Ajuste del servidor que dice "confía en las cabeceras de reenvío que pone mi reverse proxy". | Obligatorio cuando un servidor de modelos corre detrás de Caddy o nginx ([ops-traffic](../../ops/ops-traffic/)): sin ello, los logs y el rate limiting ven la dirección del proxy, no la del cliente. |
 | Gateway / router | Un único endpoint frente a muchos modelos que elige cuál responde y hace failover cuando uno se degrada. | El routing estilo OpenRouter evita reescribir el cliente por proveedor, deja un solo juego de credenciales y métricas, y suaviza caídas o cambios de precio sobre la marcha. |
 | Cuantización | Guardar pesos a menor precisión con la que se entrenaron (FP16, INT8, INT4). | La palanca principal para caber un modelo en menos VRAM, con algún coste en calidad — y normalmente lo primero que conviene probar antes de comprar hardware ([ai-creation](../ai-creation/)). |
 | Ajuste a hardware | Si tu GPU o CPU realmente puede alojar el modelo a velocidad utilizable, no solo si el archivo se descarga. | Decide antes de descargar: [canirun.ai](https://www.canirun.ai/) estima el ajuste, [ops-hardware](../../ops/ops-hardware/) cubre las máquinas. |

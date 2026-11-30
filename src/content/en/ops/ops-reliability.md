@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Reliability
 subtitle: Reliability, chaos engineering, and scaling
 group: SRE, Observability & Reliability

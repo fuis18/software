@@ -1,5 +1,4 @@
 ---
-eyebrow: Games
 title: Games Graphics
 subtitle: Shaders, pipelines de renderizado e iluminación
 group: Gráficos
@@ -22,7 +21,7 @@ La cadena de etapas que ejecuta la GPU por cada frame:
 
 - **Draw call** — la instrucción "dibuja esta malla con este material"; cada uno tiene costo de CPU, por eso el batching agrupa geometría.
 - **APIs** — OpenGL/Vulkan, DirectX, Metal, y **WebGPU** como el estándar moderno multiplataforma (el target de wgpu y de Bevy). Vulkan/WebGPU exponen el pipeline explícito: más control, más verbosidad.
-- El flujo completo es el mismo que describe el renderizado propio de apps de escritorio ([desk-stack](../../dev/desk-stack/) via wgpu): un juego es eso, más contenido y más rápido.
+- El flujo completo es el mismo que describe el renderizado propio de apps de escritorio ([apps-stack](../../dev/apps-stack/) via wgpu): un juego es eso, más contenido y más rápido.
 
 ## Shaders
 

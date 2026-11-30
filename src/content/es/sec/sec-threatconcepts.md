@@ -1,5 +1,4 @@
 ---
-eyebrow: Sec
 title: Sec Threat Concepts
 subtitle: Marcos conceptuales de seguridad
 group: Conceptos de Seguridad

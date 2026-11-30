@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops DataOps
 subtitle: Pipelines y flujos de datos
 group: Datos y Bases de Datos

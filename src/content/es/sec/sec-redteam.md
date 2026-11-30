@@ -1,5 +1,4 @@
 ---
-eyebrow: Sec
 title: Sec Red Team
 subtitle: Camino formativo en seguridad ofensiva
 group: Red Team

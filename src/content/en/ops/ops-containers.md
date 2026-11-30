@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Containers
 subtitle: Containers and runtimes
 group: Compute and Cloud

@@ -1,5 +1,4 @@
 ---
-eyebrow: Sec
 title: Sec Tools
 subtitle: Herramientas de red team
 group: Red Team

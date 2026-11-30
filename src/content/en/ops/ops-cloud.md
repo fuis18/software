@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Cloud
 subtitle: Public cloud, architecture, and FinOps
 group: Compute and Cloud

@@ -1,5 +1,4 @@
 ---
-eyebrow: IA
 title: Fundamentos de IA
 subtitle: Conceptos, arquitecturas, despliegue y estrategias de aprendizaje
 group: Fundamentos

@@ -1,5 +1,4 @@
 ---
-eyebrow: AI
 title: AI Usage
 subtitle: Coding interfaces, agents, n8n, data, multimedia
 group: Execute & Use

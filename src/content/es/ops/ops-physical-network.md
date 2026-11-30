@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Physical Network
 subtitle: Cómo viajan los datos en la capa física
 group: Red Física, Hardware y Data Center

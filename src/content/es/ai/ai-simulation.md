@@ -1,5 +1,4 @@
 ---
-eyebrow: IA
 title: Simulación y Vida Artificial
 subtitle: Neuroevolución, RL y agentes a gran escala
 group: Simulación

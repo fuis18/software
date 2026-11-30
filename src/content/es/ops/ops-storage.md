@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Storage
 subtitle: Persistir datos distribuidos — object, block y file
 group: Almacenamiento

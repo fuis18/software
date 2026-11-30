@@ -1,5 +1,4 @@
 ---
-eyebrow: Sec
 title: Sec Threat Concepts
 subtitle: Security conceptual frameworks
 group: Security Concepts

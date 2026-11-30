@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Virtualization
 subtitle: Virtual machines and hypervisors
 group: Compute and Cloud

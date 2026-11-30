@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Virtualization
 subtitle: Máquinas virtuales y hypervisors
 group: Cómputo y Nube

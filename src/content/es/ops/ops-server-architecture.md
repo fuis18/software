@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Server Architecture
 subtitle: Qué es un servidor y qué capas implica
 group: Arquitectura de Servidor

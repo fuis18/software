@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Self-Hosted
 subtitle: Servicios propios que se corren en casa o en infraestructura propia
 group: Self-Hosted Services

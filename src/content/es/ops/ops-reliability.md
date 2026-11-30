@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Reliability
 subtitle: Fiabilidad, chaos engineering y escalado
 group: SRE, Observabilidad y Fiabilidad

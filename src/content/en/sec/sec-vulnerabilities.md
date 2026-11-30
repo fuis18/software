@@ -1,5 +1,4 @@
 ---
-eyebrow: Sec
 title: Sec Vulnerabilities
 subtitle: Common vulnerabilities and OSINT reconnaissance
 group: Red Team

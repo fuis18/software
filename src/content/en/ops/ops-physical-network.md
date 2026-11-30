@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Physical Network
 subtitle: How data travels at the physical layer
 group: Physical Network, Hardware, and Data Center

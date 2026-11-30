@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops CD
 subtitle: Entrega y despliegue continuo
 group: CI/CD y Release Ops

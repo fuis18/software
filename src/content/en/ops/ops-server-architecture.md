@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Server Architecture
 subtitle: What a server is and the layers it implies
 group: Server Architecture

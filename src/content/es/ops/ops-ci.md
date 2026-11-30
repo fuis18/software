@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops CI
 subtitle: Integración continua
 group: CI/CD y Release Ops
@@ -13,9 +12,9 @@ La integración continua automatiza lo que pasa con el código nuevo desde que u
 
 Un **pipeline** es una secuencia de pasos que se ejecuta automáticamente ante un evento (normalmente un push o un PR).
 
-| Plataforma         | Dónde vive               | Perfil                                      | Artefactos                     |
-| ------------------ | ------------------------ | ------------------------------------------- | ------------------------------ |
-| **GitHub Actions** | Mismo repo que el código | CI alojada con el código, ecosistema enorme | GitHub Packages (npm, Docker)  |
+| Plataforma         | Dónde vive               | Perfil                                      | Artefactos                    |
+| ------------------ | ------------------------ | ------------------------------------------- | ----------------------------- |
+| **GitHub Actions** | Mismo repo que el código | CI alojada con el código, ecosistema enorme | GitHub Packages (npm, Docker) |
 | **GitLab CI**      | Con GitLab               | Pipeline en el mismo sistema que el repo    | Package Registry integrado    |
 | **Jenkins**        | Self-hosted              | Control total, madurez, on-premise          | Nexus / Artifactory           |
 
@@ -28,7 +27,7 @@ Un **pipeline** es una secuencia de pasos que se ejecuta automáticamente ante u
 | Fase        | Qué hace                                                     |
 | ----------- | ------------------------------------------------------------ |
 | **Build**   | Compila/empaqueta: del código al artefacto (imagen, bundle)  |
-| **Test**    | Ejecuta pruebas automáticas contra el cambio                 |
+| **Test**    | Ejecuta la suite de pruebas automáticas contra el cambio     |
 | **Scan**    | Análisis de seguridad/calidad sobre el código y dependencias |
 | **Publish** | Empuja el artefacto verificado al registry                   |
 | **Alert**   | Falla visible y notificada si algún paso no pasa             |
@@ -40,12 +39,12 @@ Un **pipeline** es una secuencia de pasos que se ejecuta automáticamente ante u
 
 El pipeline se versiona, se revisa en PR y se ejecuta igual en local que en CI — herramientas livianas, en Go o Rust, sin la JVM de los Jenkinsfile en Groovy.
 
-| Herramienta       | Perfil                                                       |
-| ----------------- | ------------------------------------------------------------ |
+| Herramienta       | Perfil                                                                      |
+| ----------------- | --------------------------------------------------------------------------- |
 | **Dagger**        | Pipelines programables (Go, Python, TypeScript), cada paso en un contenedor |
-| **Earthly**       | Builds de CI con sintaxis de Makefile, ejecutables en local  |
-| **Woodpecker CI** | CI self-hosted en Go, licencia libre (fork mantenido de Drone) |
-| **Tekton**        | CI/CD nativo de Kubernetes: pipelines como CRDs en el clúster |
+| **Earthly**       | Builds de CI con sintaxis de Makefile, ejecutables en local                 |
+| **Woodpecker CI** | CI self-hosted en Go, licencia libre (fork mantenido de Drone)              |
+| **Tekton**        | CI/CD nativo de Kubernetes: pipelines como CRDs en el clúster               |
 
 - **Por qué existen** — el pipeline atado al YAML de una sola plataforma o al script Groovy de Jenkins no es portable ni reproducible fuera de su host; estas herramientas tratan el pipeline como código de verdad — versionado, testeable, ejecutable en cualquier lado.
 - **Cómo elegir** — GitHub Actions o GitLab CI cuando el código ya vive en esa plataforma; Dagger o Earthly cuando el pipeline necesita correr idéntico en local y en CI; Woodpecker o Tekton para self-hosted libre (Tekton, sobre Kubernetes).
@@ -63,26 +62,21 @@ Los pipelines corren en **runners**, y "runner farm" es la gestión de esos ejec
 
 > El pipeline hereda los permisos de quien lo disparó: secrets en variables protegidas, runners aislados, y jamás código de terceros con acceso a credenciales de producción.
 
-## Testing Automatizado en el Pipeline
+## Testing en el Pipeline
 
-El pipeline ejecuta los tests por niveles, de los más baratos a los más caros — cada nivel corre antes de pasar al siguiente:
+El pipeline ejecuta la suite por niveles, de lo más barato a lo más caro — cada nivel corre antes de pasar al siguiente, y falla aborta el pipeline:
 
-| **Nivel**       | **Herramientas** | **Uso principal**                                      |
-| --------------- | ---------------- | ------------------------------------------------------ |
-| **Unit**        | Vitest / Jest    | Valida funciones aisladas, hooks y utilidades.         |
-| **Integration** | Testing Library  | Verifica la interacción entre componentes y UI.        |
-| **E2E**         | Playwright       | Simula flujos completos de usuario en entornos reales. |
-| **Automation**  | Stagehand        | Automatización del navegador guiada por IA/scripts.    |
+| Nivel           | Qué corre                              | Herramientas           |
+| --------------- | -------------------------------------- | ---------------------- |
+| **Unit**        | Tests aislados, en paralelo            | Vitest / Jest          |
+| **Integration** | Componentes contra dependencias reales | Testing Library        |
+| **E2E**         | Flujos completos contra el build       | Playwright / Stagehand |
 
-**Quality Gates:** El despliegue a producción se bloquea automáticamente si alguna prueba falla, o si el escaneo de código y la cobertura no alcanzan el umbral mínimo exigido.
+**Qué es cada nivel, cómo escribir los tests y cómo combatir los flaky** es materia de [dev-testing](../../dev/dev-testing/); acá importa la ejecución:
 
-### Selectores estables en E2E
-
-Para que los tests de UI no se rompan con cada cambio, el selector se prioriza así (vale para librerías de testing y para browser automation):
-
-1. **Roles (ARIA)** — lo más estable.
-2. **Texto / labels / placeholders**.
-3. **data-testid** — cuando no queda otra.
-4. **Selectores CSS** — último recurso, se rompen fácil.
+- **Orden barato → caro** — la suite de unit corre en segundos y filtra la mayoría de los errores; integration y e2e corren recién si los anteriores pasan. Ejecutar e2e primero es gastar minutos de runner en bugs que un test de milisegundos atrapaba.
+- **Paralelismo y sharding** — la suite se reparte entre runners (sharding) para que crecer en tests no signifique crecer en tiempo de pipeline.
+- **Quality gates** — el despliegue a producción se bloquea automáticamente si alguna prueba falla, o si el escaneo de código y la cobertura no alcanzan el umbral mínimo exigido.
+- **Flaky policy** — el test que falla «a veces» no se re-ejecuta y se ignora: se arregla o se retira el mismo día. El rojo que nadie confía convierte el quality gate en decorado.
 
 > La CI convierte el "¿anda esto?" humano en una respuesta objetiva y repetible por cada commit — la disciplina de ramas y PRs que alimenta cada commit se ve en [dev-vcs](../../dev/dev-vcs/). El eslabón siguiente — cómo se publica y despliega — se ve en [ops-cd](../ops-cd/).

@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops CI
 subtitle: Continuous integration
 group: CI/CD and Release Ops

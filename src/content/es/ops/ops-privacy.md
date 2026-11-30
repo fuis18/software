@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Privacy
 subtitle: Stack propio de privacidad y self-hosting
 group: Self-Hosted Services

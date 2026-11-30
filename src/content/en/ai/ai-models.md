@@ -1,5 +1,4 @@
 ---
-eyebrow: AI
 title: AI Models
 subtitle: Language, voice/audio, image/video, and evaluation
 group: Models

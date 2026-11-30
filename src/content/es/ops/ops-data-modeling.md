@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Data Modeling
 subtitle: Diseño lógico para analítica — esquema de estrella y motores analíticos
 group: Datos y Bases de Datos

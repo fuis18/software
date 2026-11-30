@@ -1,5 +1,4 @@
 ---
-eyebrow: Sec
 title: Sec Network
 subtitle: Networking fundamentals and automation
 group: Network

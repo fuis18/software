@@ -1,5 +1,4 @@
 ---
-eyebrow: AI
 title: AI Simulation
 subtitle: Neuroevolution, RL, and large-scale agents
 group: Simulation

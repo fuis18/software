@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Hardware
 subtitle: The real computing behind everything
 group: Physical Network, Hardware, and Data Center

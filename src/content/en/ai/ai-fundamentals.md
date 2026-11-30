@@ -1,5 +1,4 @@
 ---
-eyebrow: AI
 title: AI Fundamentals
 subtitle: Concepts, architectures, deployment, and learning strategies
 group: Fundamentals

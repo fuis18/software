@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops Storage
 subtitle: Persisting distributed data — object, block, and file
 group: Storage

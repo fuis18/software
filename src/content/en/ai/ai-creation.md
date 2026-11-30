@@ -1,5 +1,4 @@
 ---
-eyebrow: AI
 title: AI Creation
 subtitle: Building, fine-tuning, quantization, train-to-prod, in-browser, research
 group: Create

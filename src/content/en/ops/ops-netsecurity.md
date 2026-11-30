@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops NetSecurity
 subtitle: Perimeter and host defense
 group: NetOps

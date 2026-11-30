@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Ops DB Admin
 subtitle: Administración y escalado de bases de datos
 group: Datos y Bases de Datos

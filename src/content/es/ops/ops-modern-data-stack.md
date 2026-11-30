@@ -1,5 +1,4 @@
 ---
-eyebrow: Ops
 title: Modern Data Stack
 subtitle: Herramientas y arquitectura para plataformas de datos
 group: Datos y Bases de Datos
@@ -71,7 +70,7 @@ Capacidades de soporte que garantizan fiabilidad, gobernanza y automatización e
 
 ## De la arquitectura clásica al MDS
 
-Las capas de una plataforma clásica no desaparecen: se reorganizan como etapas de un pipeline. Es el reflejo en datos de la evolución de los patrones de [dev-architectures](../../dev/dev-architectures/).
+Las capas de una plataforma clásica no desaparecen: se reorganizan como etapas de un pipeline. Es el reflejo en datos de la evolución de los patrones de [back-architectures](../../dev/back-architectures/).
 
 | Capa clásica     | Qué era antes                      | Equivalente moderno (MDS)     | Tecnologías                                             |
 | ---------------- | ---------------------------------- | ----------------------------- | ------------------------------------------------------- |
