@@ -1,22 +1,21 @@
 ---
-eyebrow: Dev
 title: Front Hooks
 subtitle: Hooks de React y patrones comunes
 group: Frontend - Web
 order: 4
-summary: "Hooks de React y patrones comunes: useState, useRef, useId, Context, debounce y custom hooks."
+summary: "¿Cómo manejar estado y efectos en componentes sin repetir lógica?"
 ---
 
 ## Hooks de React
 
-| Hook            | Uso principal                                                              |
-| --------------- | -------------------------------------------------------------------------- |
-| **useState**    | Manejar estado local de un componente, trigger re-renders al cambiar       |
-| **useId**       | Generar IDs únicos para formularios (labels, inputs, aria)                 |
-| **useRef**      | Guardar un valor persistente entre renderizados sin provocar re-render     |
-| **useContext**  | Leer datos de un Context Provider sin props drilling                       |
+| Hook            | Uso principal                                                                 |
+| --------------- | ----------------------------------------------------------------------------- |
+| **useState**    | Manejar estado local de un componente, trigger re-renders al cambiar          |
+| **useId**       | Generar IDs únicos para formularios (labels, inputs, aria)                    |
+| **useRef**      | Guardar un valor persistente entre renderizados sin provocar re-render        |
+| **useContext**  | Leer datos de un Context Provider sin props drilling                          |
 | **useMemo**     | Memorizar el resultado de un cálculo pesado para no recalcular en cada render |
-| **useCallback** | Memorizar una función para evitar que se recree en cada render             |
+| **useCallback** | Memorizar una función para evitar que se recree en cada render                |
 
 ### useState
 
@@ -105,9 +104,9 @@ function useDebounce<T>(value: T, delay: number): T {
 }
 ```
 
-### Custom Hooks
+### Persistir estado
 
-Funciones reutilizables que encapsulan lógica con hooks. Prefijo `use` para que React valide el uso correcto.
+El mismo hook sirve para guardar un valor cualquiera y para que un formulario no se pierda al recargar o navegar y volver. El prefijo `use` permite a React validar su uso.
 
 ```tsx
 function useLocalStorage<T>(key: string, initial: T) {
@@ -122,56 +121,29 @@ function useLocalStorage<T>(key: string, initial: T) {
 
   return [value, setValue] as const;
 }
+
+// Formulario: mismo hook, clave propia
+const [form, setForm] = useLocalStorage("checkout-form", {
+  name: "",
+  email: "",
+  address: "",
+});
 ```
 
-### Lazy Loading
+### Lazy Loading y Code Splitting
 
-Cargar componentes solo cuando se necesitan, no en el bundle inicial. Reduce el tiempo de carga de la app.
+El split crea los chunks y el lazy decide cuándo cargarlos; juntos sacan código del bundle inicial.
 
 ```tsx
-const Dashboard = React.lazy(() => import('./Dashboard'));
+const Home = React.lazy(() => import("./pages/Home"));
+const About = React.lazy(() => import("./pages/About"));
 
 function App() {
   return (
     <Suspense fallback={<Spinner />}>
-      <Dashboard />
+      <Home />
+      <About />
     </Suspense>
   );
 }
-```
-
-### Code Splitting
-
-Dividir el bundle en chunks más pequeños que se cargan bajo demanda. React.lazy y dynamic import son la forma estándar de hacerlo.
-
-```tsx
-// Cada ruta genera su propio chunk
-const Home = React.lazy(() => import('./pages/Home'));
-const About = React.lazy(() => import('./pages/About'));
-```
-
-> Lazy Loading y Code Splitting trabajan juntos: el split crea los chunks y el lazy decide cuándo cargarlos.
-
-### Guardar estado del formulario
-
-Persistir los datos de un formulario en localStorage para que no se pierdan al recargar la página o navegar y volver.
-
-```tsx
-function useFormPersist<T>(key: string, initial: T) {
-  const [value, setValue] = useState<T>(() => {
-    const stored = localStorage.getItem(key);
-    return stored ? JSON.parse(stored) : initial;
-  });
-
-  useEffect(() => {
-    localStorage.setItem(key, JSON.stringify(value));
-  }, [key, value]);
-
-  return [value, setValue] as const;
-}
-
-// Uso
-const [form, setForm] = useFormPersist('checkout-form', {
-  name: '', email: '', address: ''
-});
 ```

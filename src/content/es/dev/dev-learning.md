@@ -1,13 +1,10 @@
 ---
-eyebrow: Dev
 title: Dev Learning
 subtitle: Aprender, competir y certificarse
-group: Learning
-order: 21
-summary: "Aprender, competir y certificarse: links para aprender programación por lenguaje, concursos y práctica, y certificados."
+group: Aprendizaje
+order: 23
+summary: "¿Dónde practicar y certificarse aprendiendo haciendo?"
 ---
-
-Por lenguaje y tema — casi todos son juegos o retos interactivos: se aprende haciendo, no leyendo. Complementa los caminos de [web-roadmap](../web-roadmap/) y [back-roadmap](../back-roadmap/).
 
 ## Aprender programación
 

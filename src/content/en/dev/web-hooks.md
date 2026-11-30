@@ -1,27 +1,26 @@
 ---
-eyebrow: Dev
 title: Front Hooks
 subtitle: React hooks and common patterns
 group: Frontend - Web
 order: 4
-summary: "React hooks and common patterns: useState, useRef, useId, Context, debounce, and custom hooks."
+summary: "How to handle state and effects in components without repeating logic?"
 ---
 
-## React Hooks
+## React hooks
 
-| Hook          | Main use                                                                 |
-| ------------- | ------------------------------------------------------------------------ |
-| **useState**    | Manage local component state, trigger re-renders on change               |
-| **useId**       | Generate unique IDs for forms (labels, inputs, aria attributes)          |
-| **useRef**      | Store a persistent value between renders without causing re-renders      |
-| **useContext**  | Read data from a Context Provider without props drilling                 |
-| **useMemo**     | Memoize expensive calculation results to avoid recalculating on every render |
-| **useCallback** | Memoize a function to avoid recreating it on every render               |
+| Hook            | Main use                                                                    |
+| --------------- | --------------------------------------------------------------------------- |
+| **useState**    | Manage a component's local state, triggering re-renders when it changes      |
+| **useId**       | Generate unique IDs for forms (labels, inputs, aria)                         |
+| **useRef**      | Store a value across renders without causing a re-render                     |
+| **useContext**  | Read data from a Context Provider without prop drilling                      |
+| **useMemo**     | Memoize the result of an expensive calculation so it isn't recomputed on every render |
+| **useCallback** | Memoize a function so it isn't recreated on every render                     |
 
 ### useState
 
-- Manages local state of a component
-- Each `setState` call triggers a re-render
+- Manages a component's local state
+- Every `setState` call triggers a re-render
 
 ```tsx
 const [count, setCount] = useState(0);
@@ -41,7 +40,7 @@ const id = useId();
 
 ### useRef
 
-- Store a value that persists between renders
+- Store a value that persists across renders
 - Read and write that value at any time
 - Without causing re-renders when it changes
 
@@ -53,8 +52,8 @@ const inputRef = useRef<HTMLInputElement>(null);
 
 ### Context (useContext)
 
-- Provides global data to the entire app without passing props through every level
-- Ideal for UI configuration, i18n, themes
+- Provides global data to the whole app without passing props through every level
+- Ideal for UI configuration, i18n, and themes
 
 ```tsx
 const theme = useContext(ThemeContext);
@@ -65,7 +64,7 @@ const theme = useContext(ThemeContext);
 ### useMemo
 
 - Memoizes the result of an expensive calculation
-- Only recalculates when dependencies change
+- Only recomputes when dependencies change
 - Useful for costly filtering, sorting, or transformations
 
 ```tsx
@@ -76,9 +75,9 @@ const sortedItems = useMemo(() => {
 
 ### useCallback
 
-- Memoizes a function to avoid recreating it on every render
-- Prevents unnecessary re-renders in children that receive the function as a prop
-- Use when passing a function to a memoized component or as a useEffect dependency
+- Memoizes a function so it isn't recreated on every render
+- Avoids unnecessary re-renders in children that receive the function as a prop
+- Use when the function is passed to a memoized component or as a useEffect dependency
 
 ```tsx
 const handleSubmit = useCallback((data: FormData) => {
@@ -86,11 +85,11 @@ const handleSubmit = useCallback((data: FormData) => {
 }, []);
 ```
 
-## Common Patterns
+## Common patterns
 
 ### Debounce
 
-Generate search input after a set time has passed, avoiding a request on every keystroke.
+Trigger the search only after a certain amount of time has passed, avoiding a request on every keystroke.
 
 ```tsx
 function useDebounce<T>(value: T, delay: number): T {
@@ -105,9 +104,9 @@ function useDebounce<T>(value: T, delay: number): T {
 }
 ```
 
-### Custom Hooks
+### Persisting state
 
-Reusable functions that encapsulate logic with hooks. Use the `use` prefix so React validates correct usage.
+The same hook works for storing any value and for keeping a form from being lost on reload or after navigating away and back. The `use` prefix lets React validate its usage.
 
 ```tsx
 function useLocalStorage<T>(key: string, initial: T) {
@@ -122,56 +121,29 @@ function useLocalStorage<T>(key: string, initial: T) {
 
   return [value, setValue] as const;
 }
+
+// Form: same hook, its own key
+const [form, setForm] = useLocalStorage("checkout-form", {
+  name: "",
+  email: "",
+  address: "",
+});
 ```
 
-### Lazy Loading
+### Lazy Loading and Code Splitting
 
-Load components only when needed, not in the initial bundle. Reduces the app's load time.
+Splitting creates the chunks and lazy decides when to load them; together they move code out of the initial bundle.
 
 ```tsx
-const Dashboard = React.lazy(() => import('./Dashboard'));
+const Home = React.lazy(() => import("./pages/Home"));
+const About = React.lazy(() => import("./pages/About"));
 
 function App() {
   return (
     <Suspense fallback={<Spinner />}>
-      <Dashboard />
+      <Home />
+      <About />
     </Suspense>
   );
 }
-```
-
-### Code Splitting
-
-Split the bundle into smaller chunks that load on demand. React.lazy and dynamic import are the standard way to do it.
-
-```tsx
-// Each route generates its own chunk
-const Home = React.lazy(() => import('./pages/Home'));
-const About = React.lazy(() => import('./pages/About'));
-```
-
-> Lazy Loading and Code Splitting work together: the split creates the chunks and the lazy decides when to load them.
-
-### Persist Form State
-
-Save form data to localStorage so it's not lost on page reload or navigation.
-
-```tsx
-function useFormPersist<T>(key: string, initial: T) {
-  const [value, setValue] = useState<T>(() => {
-    const stored = localStorage.getItem(key);
-    return stored ? JSON.parse(stored) : initial;
-  });
-
-  useEffect(() => {
-    localStorage.setItem(key, JSON.stringify(value));
-  }, [key, value]);
-
-  return [value, setValue] as const;
-}
-
-// Usage
-const [form, setForm] = useFormPersist('checkout-form', {
-  name: '', email: '', address: ''
-});
 ```

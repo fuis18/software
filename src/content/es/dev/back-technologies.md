@@ -1,10 +1,9 @@
 ---
-eyebrow: Dev
 title: Back Technologies
 subtitle: Formas de comunicación entre servicios
 group: Backend
 order: 11
-summary: "Formas de comunicación entre servicios: APIs síncronas, mensajería asíncrona y en tiempo real."
+summary: "¿Cómo se comunican los servicios y cuándo conviene cada forma?"
 ---
 
 ## APIs síncronas (Request-Response)
@@ -32,9 +31,9 @@ summary: "Formas de comunicación entre servicios: APIs síncronas, mensajería 
 
 Las colas resuelven el transporte de un mensaje; la orquestación resuelve el flujo completo: pasos que dependen unos de otros, reintentos, esperas y estado que sobrevive entre ejecuciones.
 
-| Name        | Tipo                      | Uso principal                                                                    |
-| ----------- | ------------------------- | -------------------------------------------------------------------------------- |
-| **Inngest** | Orquestación de workflows | Funciones durables por evento, con pasos, reintentos y esperas                   |
+| Name        | Tipo                      | Uso principal                                                  |
+| ----------- | ------------------------- | -------------------------------------------------------------- |
+| **Inngest** | Orquestación de workflows | Funciones durables por evento, con pasos, reintentos y esperas |
 
 - **Inngest** es una plataforma de orquestación para tareas en background: las funciones se definen como pasos (`step.run`) y el runtime persiste el estado entre ellos, así un reintento retoma donde quedó en vez de repetir todo el flujo.
 - **Cuándo conviene:** cuando el trabajo es un flujo de varios pasos con dependencias, delays o manejo de fallos (un onboarding, un pipeline de facturación) y no solo una tarea aislada en una cola.
@@ -59,12 +58,6 @@ Un **webhook** es un callback por HTTP: el servicio que produce el evento le hac
 
 **Cómo elegir:** WebSocket cuando el cliente también necesita enviar datos en tiempo real (chat, juegos, colaboración). SSE cuando el flujo es solo del servidor hacia el cliente (notificaciones, streaming de logs) — más simple que WebSocket y funciona sobre HTTP normal. Long Polling como último recurso, cuando no se puede sumar infraestructura para WebSocket/SSE.
 
-### Cuando el tiempo real es el núcleo de la experiencia
+### Cuándo importa y qué exige escalar
 
-La comunicación en tiempo real importa cuando la **baja latencia** (milisegundos) y las **actualizaciones instantáneas** son el núcleo de la experiencia, no solo un añadido: el usuario debe percibir los eventos a medida que ocurren, sin refrescar ni hacer polling explícito. El mecanismo depende entonces de la dirección del flujo y de la infraestructura disponible — WebSocket para comunicación bidireccional, SSE para unidireccional y Long Polling como último recurso.
-
-### Escalar el tiempo real más allá de un solo servidor
-
-A gran escala, la infraestructura de tiempo real va mucho más allá de un simple servidor Node.js: requiere distribuir las conexiones de larga duración entre muchos servidores, un motor de mensajería (Pub/Sub) para retransmitir eventos al receptor correcto en cualquier servidor, gestión de sesión y estado para el escalado horizontal y persistencia asíncrona en bases de datos para no bloquear los hilos de red.
-
-
+El tiempo real es el núcleo cuando la latencia de milisegundos y las actualizaciones instantáneas definen la experiencia: WebSocket si el cliente también envía datos, SSE si el flujo es solo servidor→cliente, Long Polling si no se puede sumar infraestructura. Al escalar, las conexiones largas se reparten entre servidores y necesitan un Pub/Sub que retransmita cada evento al servidor que tiene al destinatario, estado de sesión compartido y persistencia asíncrona para no bloquear los hilos de red.

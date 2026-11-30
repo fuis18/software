@@ -1,10 +1,9 @@
 ---
-eyebrow: Dev
 title: Front Lib Style
 subtitle: Librerías de apoyo visual para la interfaz
 group: Frontend - Web
 order: 6
-summary: Librerías de apoyo para mejorar la interfaz visual.
+summary: "¿Qué librerías resuelven animación y feedback visual sin escribirlas desde cero?"
 ---
 
 ## Animaciones y gráficos
@@ -27,11 +26,11 @@ summary: Librerías de apoyo para mejorar la interfaz visual.
 
 ## Interacción visual
 
-| Categoría      | Librería             | Uso                                     |
-| -------------- | -------------------- | --------------------------------------- |
-| Notificaciones | **Sonner**           | Toasts / notificaciones                 |
-| Notificaciones | **Sileo**            | Toasts / notificaciones (alternativa)   |
-| Modales        | **React Aria Modal** | Modales accesibles                      |
+| Categoría      | Librería             | Uso                                      |
+| -------------- | -------------------- | ---------------------------------------- |
+| Notificaciones | **Sonner**           | Toasts / notificaciones                  |
+| Notificaciones | **Sileo**            | Toasts / notificaciones (alternativa)    |
+| Modales        | **React Aria Modal** | Modales accesibles                       |
 | Modales        | **MicroModal**       | Modales accesibles en JavaScript vanilla |
-| Sliders        | **Flicking**         | Carruseles / sliders                    |
-| Dashboards     | **gridstack.js**     | Grillas arrastrables y redimensionables |
+| Sliders        | **Flicking**         | Carruseles / sliders                     |
+| Dashboards     | **gridstack.js**     | Grillas arrastrables y redimensionables  |

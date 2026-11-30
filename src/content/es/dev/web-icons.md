@@ -1,13 +1,10 @@
 ---
-eyebrow: Dev
 title: Front Icons
 subtitle: Dónde sacar iconos y assets visuales
 group: Frontend - Web
 order: 7
-summary: Dónde sacar iconos, svg y assets visuales
+summary: "¿Dónde encontrar iconos, SVG y avatares sin dibujarlos?"
 ---
-
-Catálogos de iconos, SVGs y avatares para no reinventar los assets visuales en cada proyecto.
 
 ## Iconos
 

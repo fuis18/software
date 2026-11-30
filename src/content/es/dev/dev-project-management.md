@@ -1,84 +1,50 @@
 ---
-eyebrow: Dev
 title: Dev Project Management
-subtitle: Herramientas de gestión de proyectos de software
-group: Project Management
-order: 19
-summary: "Herramientas de gestión de proyectos de software: Plane, Vikunja, AppFlowy, Kaneo y Teable, documentación de equipo, y cómo elegirlas según la forma de trabajar del equipo."
+subtitle: Herramientas de gestión de proyectos
+group: Gestión de proyectos
+order: 18
+summary: "¿Cómo coordinar quién hace qué y cuándo está listo en un equipo ágil?"
 ---
-
-El desarrollo de software es también coordinación: quién hace qué, en qué orden y cuándo está listo. Las herramientas de gestión de proyectos organizan el trabajo en tareas, sprints y seguimiento, sin importar la metodología que el equipo use (Scrum, Kanban, o algo propio).
-
-## Plataformas
-
-| Plataforma     | Perfil                          | Destaca en                                    |
-| -------------- | ------------------------------- | --------------------------------------------- |
-| **Plane**      | Todo-en-uno de gestión ágil     | Issues, ciclos, módulos, docs integradas      |
-| **Vikunja**    | Gestión de tareas (Go)          | Listas, kanban, Gantt, calendarios, CalDAV    |
-| **AppFlowy** 🦀 | Workspace local-first (Rust)   | Escritorio y móvil, bloques, bases de datos   |
-| **Kaneo**      | Kanban minimalista (MIT)        | Solo el tablero, estilo Linear                |
-| **Teable**     | Grids no-code sobre Postgres    | Tablas, kanban, calendario, tiempo real       |
-
-- **Plane** — el todo-en-uno más completo de la lista: _issues_ con estados, ciclos (sprints), módulos (proyectos) y docs integradas; self-hosted (AGPL) o nube gratuita hasta 12 miembros, con importación desde Jira.
-- **Vikunja** — gestión de tareas en Go (AGPL): listas, kanban, Gantt y calendarios con sync CalDAV; sirve tanto al equipo de dev como a cualquier área que solo necesite organizar trabajo.
-- **AppFlowy** 🦀 — workspace local-first en Rust y Flutter (AGPL): apps nativas de escritorio y móvil con bloques y bases de datos, que funcionan sin conexión y sin mandar los datos a un tercero.
-- **Kaneo** — solo el tablero, nada más: Kanban ligero (MIT) para equipos chicos que no necesitan la máquina de sprints.
-- **Teable** — la forma visual de Monday bajo licencia libre (AGPL): grids no-code sobre Postgres reales (SQL directo sobre los datos), con vistas de tabla, kanban y calendario.
-
-### Plane en profundidad
-
-- **Workflows por proyecto** — cada tipo de issue recibe su flujo de estados (To Do → In Progress → Done); se diseñan por proyecto según cómo trabaja el equipo, no al revés.
-- **Automatizaciones** — reglas sin código "cuando esto, haz aquello" (cuando el PR se mergea, mueve el issue a Done; si un bloqueador se cierra, notifica al asignado) con disparadores, condiciones y acciones.
-- **Vistas y filtros** — kanban, lista, spreadsheet y calendario sobre los mismos issues; los filtros guardados hacen de consultas que alimentan cada vista.
-- **Cycles y modules** — los ciclos dan el ritmo de sprint y los módulos agrupan temas de largo aliento; las docs integradas dejan el contexto del proyecto dentro de la misma herramienta.
-- **Integración** — importa desde Jira y GitHub, y webhooks llevan commits, PRs y estados de CI al issue, con las alertas de [ops-incident](../../ops/ops-incident/) abriendo tickets automáticamente.
-
-## Documentación del equipo
-
-El par histórico del gestor de proyectos es la wiki: Confluence dominó este espacio desde la suite de Atlassian, y hoy hay alternativas libres más modernas.
-
-| Herramienta  | Licencia                | Perfil                                                     |
-| ------------ | ----------------------- | ---------------------------------------------------------- |
-| **BookStack** | MIT                    | Wiki jerárquica (libro → capítulo → página), self-hosted   |
-| **Docmost**  | AGPL                    | Editor moderno tipo Notion con edición en tiempo real      |
-| **Wiki.js**  | AGPL                    | Contenido almacenado en git, multi-backend                 |
-| **Outline**  | BSL (source-available)  | Muy rápida y moderna, SSO; no es open source OSI           |
-
-- **BookStack** — estructura rígida y predecible para documentación ordenada; corre liviana en cualquier server.
-- **Docmost** — la experiencia más actual: bloques, tiempo real y permisos por espacio.
-- **Wiki.js** — cuando el contenido debe vivir versionado en git y publicarse como parte del flujo.
-- **Outline** — muy pulida, pero su licencia BSL no es open source en sentido OSI (fuente disponible con restricciones comerciales).
-- **Docs-as-code** — el otro camino: la documentación vive como markdown en el repo, se revisa en PR y se publica desde CI (Docusaurus, MkDocs Material, mdBook 🦀) — ver [dev-vcs](../dev-vcs/).
-
-Lo que se define antes de empezar a codificar — requerimientos, documentos, diagramas y ADR — está en [dev-planning](../dev-planning/).
 
 ## Metodologías
 
-| Metodología | Uso principal |
-| ----------- | ------------- |
-| **AGILE**   | Filosofía general: iteraciones cortas, feedback continuo, respuesta al cambio |
-| **SCRUM**   | Framework ágil: sprints fijos (1-4 sem), roles (PO, SM, dev team), ceremonias |
-| **Kanban**  | Flujo continuo: límite de WIP, tablero visual, sin sprints fijos |
-| **XP**      | Prácticas técnicas: TDD, pair programming, continuous integration, refactoring |
-| **Lean**    | Eliminar desperdicio: optimizar flujo de valor, reducir inventario |
-| **SAFe**    | Escalar ágil a grandes organizaciones: múltiples equipos, portafolios |
+| Metodología | Cuándo conviene                                                     |
+| ----------- | ------------------------------------------------------------------- |
+| **SCRUM**   | Trabajo en sprints fijos (1-4 sem) con roles y ceremonias definidos |
+| **Kanban**  | Flujo continuo con límite de WIP, sin sprints fijos                 |
+| **XP**      | Calidad técnica central: TDD, pair programming, CI y refactoring    |
+| **Lean**    | Recortar desperdicio y optimizar el flujo de valor                  |
+| **SAFe**    | Coordinar muchos equipos y portafolios en una organización grande   |
 
-### Cuándo usar cada una
+## Agile
 
-- **AGILE** — no es una metodología sino una filosofía: los 4 valores del Manifiesto Ágil y sus 12 principios. Todo lo demás (Scrum, Kanban, XP) son formas de implementarlo.
-- **SCRUM** — el framework más usado para construir software complejo: el trabajo se planifica en sprints de 1-4 semanas, con roles definidos (Product Owner, Scrum Master, Development Team) y ceremonias (Sprint Planning, Daily, Review, Retro). Ideal cuando el equipo necesita estructura y entregas frecuentes.
-- **Kanban** — flujo continuo sin sprints fijos: se visualiza el trabajo en un tablero, se limita el trabajo en progreso (WIP) y se mide el tiempo de ciclo. Ideal para soporte, mantenimiento o cuando el equipo no puede comprometerse a duración fija de sprints.
-- **XP (Extreme Programming)** — enfocado en prácticas técnicas de calidad: TDD, pair programming, continuous integration, refactoring, small releases. Complementa a Scrum cuando se quiere elevar la calidad del código.
-- **Lean** — inspirationado en Toyota: eliminar desperdicio, optimizar el flujo de valor, entregar rápido y respetar a las personas. Útil para procesos que no son puramente de desarrollo de software.
-- **SAFe (Scaled Agile Framework)** — escalar ágil a organizaciones grandes con múltiples equipos: define cómo alinear portafolios, programas y equipos. Complejo de adoptar, útil cuando hay dependencias fuertes entre equipos.
+Agile es el marco que da sentido a SCRUM, Kanban, XP y Lean: entregas incrementales, feedback corto y equipos autoorganizados. SAFe extiende ese enfoque a grandes organizaciones con varios equipos y portafolios.
 
-## Cómo elegir
+| Principio ágil          | Cómo se aplica                                                        |
+| ----------------------- | --------------------------------------------------------------------- |
+| Entregas incrementales  | Cada ciclo termina con algo usable, no con un informe de avance       |
+| Feedback corto          | La demo y la retrospectiva ajustan el siguiente ciclo                 |
+| Equipos autoorganizados | Quien hace el trabajo decide cómo; el liderazgo quita impedimentos    |
+| Cambio esperado         | El backlog se reordena con información nueva, no se congela al inicio |
 
-- **Plane** cuando el equipo vive en issues, ciclos y sprints y necesita el vínculo directo con el código (PRs, commits, releases).
-- **Vikunja** cuando la gestión de tareas es de todo el equipo u organización (áreas no-dev incluidas) y hacen falta calendarios y Gantt.
-- **AppFlowy** 🦀 cuando el trabajo tiene que ser local-first en escritorio y móvil, con los datos en la propia máquina.
-- **Kaneo** cuando solo hace falta el tablero kanban, sin la máquina de sprints.
-- **Teable** cuando el trabajo se organiza sobre tablas y grids visuales no-code, sobre Postgres.
-- **Issues del forge** — las issues nativas de GitHub, GitLab o Forgejo cubren el caso base gratis y viven junto al código (ver [dev-vcs](../dev-vcs/)).
+## Plataformas
 
-> La herramienta no define la metodología: primero se define cómo se quiere trabajar (sprints, kanban, flujo continuo) y después se elige la plataforma que mejor lo soporte.
+| Plataforma       | Cuándo elegirla                                                           |
+| ---------------- | ------------------------------------------------------------------------- |
+| **Plane**        | El equipo vive en issues, ciclos y sprints, con vínculo directo al código |
+| **Vikunja**      | Tareas para toda la organización (áreas no-dev), con calendarios y Gantt  |
+| **AppFlowy** 🦀  | Trabajo offline en escritorio y móvil, datos en la propia máquina         |
+| **Kaneo**        | Solo el tablero, sin máquina de sprints                                   |
+| **Teable**       | Trabajo sobre tablas visuales, con SQL directo sobre los datos            |
+| **Forge issues** | Caso base gratis, viviendo junto al código (ver [dev-vcs](../dev-vcs/))   |
+
+Todas son self-hosted con licencia libre (AGPL salvo Kaneo, MIT). Plane importa desde Jira y GitHub, y sus webhooks llevan commits, PRs y estados de CI al issue, con las alertas de [ops-incident](../../ops/ops-incident/) abriendo tickets automáticamente.
+
+## Plane en profundidad
+
+| Función          | Qué puedes hacer                                                                           |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| Workflows        | Un flujo de estados por tipo de issue (To Do → In Progress → Done), diseñado por proyecto  |
+| Automatizaciones | Reglas "cuando esto, haz aquello": PR mergeado → issue a Done, bloqueador cerrado → avisar |
+| Vistas y filtros | Kanban, lista, spreadsheet y calendario sobre los mismos issues                            |
+| Cycles y modules | Marcar el ritmo de sprint y agrupar temas de largo aliento                                 |

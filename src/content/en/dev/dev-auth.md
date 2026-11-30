@@ -1,29 +1,53 @@
 ---
-eyebrow: Dev
 title: Dev Auth
-subtitle: Identity and authentication, cross-cutting backend and frontend
+subtitle: Identity and authentication, across backend and frontend
 group: Universal Library
-order: 18
-summary: "Identity and authentication, cross-cutting backend and frontend: Keycloak as identity provider, OIDC and OAuth2.0 protocols, JWT tokens, and Auth.js on the frontend."
+order: 16
+summary: "How to give several apps a single login and decide what each user can do?"
 ---
 
-## Identity & Auth
+## 1. Identity Provider (IdP)
 
-| Piece        | What it is                 | Role                                                                                             |
-| ------------ | -------------------------- | ------------------------------------------------------------------------------------------------ |
-| **Keycloak** | Identity Provider          | Centralizes users and login, and issues tokens; runs as its own service (self-hosted)            |
-| **OIDC**     | Authentication protocol    | Identity layer on top of OAuth2.0 — adds the concept of "who is the user"                       |
-| **OAuth2.0** | Authorization framework    | Defines how an app obtains permission to act on behalf of a user without knowing their password  |
-| **JWT**      | Token                      | Signed, self-contained token format in which identity and permissions travel                     |
+SSO is a _goal_ (one login grants access to several apps). It's achieved through a central IdP.
 
-### How They Relate
+| To achieve SSO you need        | Which IdP?                                                                  |
+| ------------------------------ | --------------------------------------------------------------------------- |
+| **Keycloak** (self-hosted)     | When you want full control of the login                                     |
+| **Managed IdP** (Auth0, Clerk…) | When you'd rather not operate the identity infrastructure and pay for it    |
 
-- **OAuth2.0** is the authorization framework: it defines flows (authorization code, client credentials, etc.) for an app to obtain access without handling the user's password.
-- **OIDC** builds on top of OAuth2.0, adding the identity layer: in addition to the access token, it delivers an `id_token` that says who the user is.
-- **JWT** is the format in which those tokens almost always travel — a signed string with claims (user, permissions, expiration) that any service can verify without asking the identity provider again.
-- **Keycloak** is the piece that implements all of this: it runs OIDC/OAuth2.0 and issues JWTs.
+## 2. Protocols
 
-## Frontend: Auth.js
+| I need to…                                           | Protocol                  |
+| ---------------------------------------------------- | ------------------------- |
+| Authenticate users (know who they are)               | **OpenID Connect (OIDC)** |
+| Only authorize access to APIs (know what they can do) | Plain **OAuth 2.0**       |
 
-- Library for handling frontend authentication (formerly NextAuth): ready-to-use OAuth providers, session management, and direct integration with frameworks like Next.js.
-- Connects to the same OIDC/OAuth2.0 flow that Keycloak (or another identity provider) exposes, without having to implement the flow manually on the client.
+## 3. Tokens and session
+
+| Mechanism           | When to use it                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| **Session cookie**  | Monolithic apps where you want to revoke sessions instantly and accept server-side state    |
+| **JWT (stateless)** | Distributed APIs and microservices where you want to verify without looking up sessions     |
+
+Combined with either of the two:
+
+| Piece             | Role                                                                                     |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| **Access token**  | Sent with every request to the API; short-lived to limit the damage if it leaks          |
+| **Refresh token** | Renews the access token without re-login; long-lived, stored securely (httpOnly, rotation) |
+
+## 4. Expiration and persistence
+
+| Strategy                    | When to use it                                                                                     |
+| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Permanent / Remember me** | Tools where re-logging in daily is annoying; you accept a larger risk window                       |
+| **Sliding expiration**      | Default in consumer apps: activity extends the session, inactivity ends it                         |
+| **Stateless / Per-request** | Server-to-server and high-security APIs: short token that expires without automatic renewal        |
+
+## 5. Webhooks
+
+Outbound webhooks notify external systems of changes; inbound ones require signature verification (HMAC) and idempotent processing. The mechanism is covered in [back-technologies](../back-technologies/).
+
+## 6. Tools
+
+- **Auth.js** — frontend-side OIDC/OAuth login and sessions.

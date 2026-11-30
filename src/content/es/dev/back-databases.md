@@ -1,37 +1,33 @@
 ---
-eyebrow: Dev
 title: Back Databases
 subtitle: Bases de datos y cuándo usar cada una
 group: Backend
 order: 12
-summary: Bases de datos y cuándo usar cada una, comparadas en BASE, JOINs, escalabilidad y disponibilidad, y ORMs.
+summary: "¿Qué base de datos elegir según consistencia, consultas y escala?"
 ---
 
-Dos familias, dos lógicas: SQL mantiene todos los datos consistentes bajo un solo modelo relacional; NoSQL se separa en modelos especializados, cada uno dominando su nicho.
-
-## Los dos contratos
+## SQL (relacional)
 
 - **ACID (SQL)** — transacción entera o nada, datos siempre válidos, concurrentes sin interferirse, confirmado = sobrevive a caídas.
-- **BASE (NoSQL)** — siempre responde (aunque el dato esté obsoleto), el estado es temporal (TTL, réplicas convergiendo) y sin escrituras nuevas todas las réplicas convergen — eventualmente. Trueque: consistencia fuerte ↔ disponibilidad y partición (CAP).
-
-## SQL (relacional)
 
 - **SQLite** — Embebida: toda la BD es un archivo local, sin servidor.
 - **PostgreSQL** — Servidor object-relational, extensiones para todo (PostGIS, pgvector), JSONB.
 - **MariaDB** — Fork open-source (GPL) de MySQL, drop-in y con Galera multi-primario.
 
-| Característica          | SQLite                               | PostgreSQL                            | MariaDB                              |
-| ----------------------- | ------------------------------------ | ------------------------------------- | ------------------------------------ |
-| **Uso principal**       | Móvil, escritorio, edge, local-first | Web con datos estructurados (default) | SaaS multiregión, migrar desde MySQL |
-| **ACID**                | ✅ Sí                                | ✅ Sí                                 | ✅ Sí (InnoDB)                       |
-| **JOINs**               | ✅ Sí                                | ✅ Sí                                 | ✅ Sí                                |
-| **Escalabilidad**       | ❌ Local                             | ⚠️ Vertical                           | ⚠️ Vertical + Galera                 |
-| **Reads/s**             | ⚡⚡⚡ Ultra                         | ⚡⚡ Rápido                           | ⚡⚡ Rápido                          |
-| **Writes/s**            | ⚡⚡ Rápido                          | ⚡⚡ Rápido                           | ⚡⚡⚡ Ultra                         |
-| **Esquema flexible**    | ❌ No                                | ⚠️ JSONB                              | ⚠️ JSON                              |
-| **Alta disponibilidad** | ❌ No                                | ⚠️ Réplica                            | ✅ Galera (multi-primario)           |
+| Característica          | SQLite                               | PostgreSQL                            | MariaDB                    |
+| ----------------------- | ------------------------------------ | ------------------------------------- | -------------------------- |
+| **Uso principal**       | Móvil, escritorio, edge, local-first | Web con datos estructurados (default) | SaaS multiregión           |
+| **ACID**                | ✅ Sí                                | ✅ Sí                                 | ✅ Sí (InnoDB)             |
+| **JOINs**               | ✅ Sí                                | ✅ Sí                                 | ✅ Sí                      |
+| **Escalabilidad**       | ❌ Local                             | ⚠️ Vertical                           | ⚠️ Vertical + Galera       |
+| **Reads/s**             | ⚡⚡⚡ Ultra                         | ⚡⚡ Rápido                           | ⚡⚡ Rápido                |
+| **Writes/s**            | ⚡⚡ Rápido                          | ⚡⚡ Rápido                           | ⚡⚡⚡ Ultra               |
+| **Esquema flexible**    | ❌ No                                | ⚠️ JSONB                              | ⚠️ JSON                    |
+| **Alta disponibilidad** | ❌ No                                | ⚠️ Réplica                            | ✅ Galera (multi-primario) |
 
 ## NoSQL
+
+- **BASE (NoSQL)** — siempre responde (aunque el dato esté obsoleto), el estado es temporal (TTL, réplicas convergiendo) y sin escrituras nuevas todas las réplicas convergen — eventualmente. Trueque: consistencia fuerte ↔ disponibilidad y partición (CAP).
 
 - **Documentos** (MongoDB) — JSON sin esquema fijo; lee el agregado entero de una llamada. JOINs solo vía `$lookup`.
 - **Clave-valor** (Redis) — Clave → valor en memoria, lecturas sub-milisegundo; solo consultas por clave.
@@ -50,13 +46,7 @@ Dos familias, dos lógicas: SQL mantiene todos los datos consistentes bajo un so
 | **Esquema flexible**    | ✅ Sí                     | ⚠️ Semi                | ✅ Sí                  | ❌ No                                 | ⚠️ Semi                 |
 | **Alta disponibilidad** | ✅ Réplica                | ✅✅ Nativa            | ✅ Sentinel            | ⚠️ Cluster                            | ✅ Cluster              |
 
-## ¿SQL o NoSQL?
-
-Datos de forma estable, consultas que cruzan entidades, cero datos obsoletos → SQL. Modelo que cambia rápido, acceso por clave o similitud, escala distribuida → la NoSQL del nicho. En la práctica se combinan: PostgreSQL como fuente de verdad + Redis como caché, o JSONB/pgvector para no operar más motores.
-
 ## ORMs — uno por lenguaje del Top 5
-
-Mismo criterio que en [back-stack](../back-stack/): el mejor representante por lenguaje, sin repetir.
 
 | ORM        | Lenguaje   | Combina con     | Nota                                              |
 | ---------- | ---------- | --------------- | ------------------------------------------------- |
@@ -72,7 +62,7 @@ Contraparte ligera si prefieres SQL sin ocultar: **Drizzle** (TS) y **sqlx** (Ru
 **BaaS**:
 
 - [turso.tech](https://turso.tech) — SQLite en el borde.
-- [PlanetScale](https://planetscale.com) — MySQL serverless.
+- [PlanetScale](https://planetscale.com) — SQL serverless.
 
 **Práctica**:
 
