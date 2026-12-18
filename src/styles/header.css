@@ -1,0 +1,126 @@
+/*
+ * Site navbar (header) — plain, unscoped stylesheet (search.css
+ * convention). Imported by Navbar.astro. Same pattern as the header.css
+ * of the other projects; all selectors were already class-prefixed.
+ */
+
+.navbar {
+  display: grid;
+  grid-template-areas: "brand links actions";
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  transition: transform 0.25s ease;
+}
+
+.navbar.nav-hidden {
+  transform: translateY(-100%);
+}
+
+.nav-links ul {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.icon-link,
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-link:hover,
+.icon-btn:hover {
+  color: var(--accent);
+  border-color: var(--border-light);
+}
+
+.icon-link svg,
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.brand {
+  grid-area: brand;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  color: var(--accent);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.brand svg {
+  width: 18px;
+  height: 18px;
+}
+
+.brand:hover {
+  color: var(--text);
+  border-color: var(--border-light);
+}
+
+.nav-links {
+  grid-area: links;
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    grid-template-areas:
+      "brand actions"
+      "links links";
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav-links ul {
+    justify-content: center;
+    gap: 0 28px;
+  }
+}
+@media (max-width: 340px) {
+  .nav-links ul {
+    gap: 0 14px;
+  }
+}

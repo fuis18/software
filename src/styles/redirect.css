@@ -1,0 +1,20 @@
+/*
+ * Locale-redirect splash page (pages/index.astro) — plain stylesheet
+ * (search.css convention). Only imported by the redirect page, so the
+ * global body/p rules never leak into the rest of the site.
+ */
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: #0d0e14;
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+p {
+  color: #8ba1c1;
+}

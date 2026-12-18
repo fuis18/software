@@ -1,0 +1,18 @@
+/*
+ * Theme toggle (sun/moon) visibility — plain, unscoped stylesheet
+ * (search.css convention). Imported by Navbar.astro, which renders the
+ * .theme-toggle button. Moved out of global.css; selectors are prefixed
+ * with .theme-toggle so they stay scoped to the button.
+ */
+
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+html[data-theme='light'] .theme-toggle .icon-sun {
+  display: none;
+}
+
+html[data-theme='light'] .theme-toggle .icon-moon {
+  display: block;
+}

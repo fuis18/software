@@ -7,13 +7,15 @@
 
 A knowledge base of the modern software ecosystem: what each tool is, what it solves, and when to choose it. Focused on the current stack of each discipline — the tools in active use and development today — rather than tool-specific tutorials.
 
-**Live site:** <https://fuis18.github.io/software/>
-
 ## Content
 
 The guides are organized in five disciplines, each with its own section on the site.
 
-**Dev** covers application development — web, backend, mobile and desktop — the frameworks and architectures to choose between, and the practices that apply to any layer: version control, testing and authentication. **Sec** deals with network, system and supply chain security, from networking fundamentals and red team tooling to static analysis and identity management. **Ops** spans the whole infrastructure lifecycle, from physical hardware and datacenters to containers, orchestration, delivery automation, observability and reliability. **AI** goes from the mathematics and fundamentals to model architectures, execution and usage patterns. **Games** covers game development: the universal concepts, the math and physics behind movement, the graphics pipeline and the asset workflow.
+- **Dev** covers application development — web, backend, mobile and desktop — the frameworks and architectures to choose between, and the practices that apply to any layer: version control, testing and authentication.
+- **Sec** deals with network, system and supply chain security, from networking fundamentals and red team tooling to static analysis and identity management.
+- **Ops** spans the whole infrastructure lifecycle, from physical hardware and datacenters to containers, orchestration, delivery automation, observability and reliability.
+- **AI** goes from the mathematics and fundamentals to model architectures, execution and usage patterns.
+- **Games** covers game development: the universal concepts, the math and physics behind movement, the graphics pipeline and the asset workflow.
 
 ## Tech stack
 

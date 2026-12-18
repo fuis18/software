@@ -1,5 +1,6 @@
 ---
 import { defaultLang, languages } from '../i18n/config';
+import '@/styles/redirect.css';
 
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
@@ -14,21 +15,6 @@ const supportedLangs: string[] = [...languages];
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Redirecting...</title>
-  <style>
-    body {
-      font-family: 'IBM Plex Sans', sans-serif;
-      background: #0d0e14;
-      color: #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-    }
-    p {
-      color: #8ba1c1;
-    }
-  </style>
 </head>
 <body data-base={base} data-langs={JSON.stringify(supportedLangs)} data-default={defaultLang}>
   <p>Redirecting...</p>
